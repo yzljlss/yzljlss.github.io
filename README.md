@@ -61,7 +61,7 @@ bundle exec jekyll serve
 - **代码块**：带语言标识的围栏代码块自动语法高亮，右上角有复制按钮。
 - **图片**：放 `assets/images/`，用 `![alt](/assets/images/x.svg)` 引用；`figure` + `figcaption` 可加图注。
 - **标签/分类**：纯 Liquid 实现，不依赖 GitHub Pages 白名单之外的插件。新增标签后必须跑同步脚本，否则归档页 404。
-- **文章翻页**：`jekyll-paginate`（GitHub Pages 白名单插件），首页侧栏展示分类与标签。分页模板是 `blog/index.html`，每页篇数由 `_config.yml` 的 `paginate` 控制（当前为 1，便于演示翻页），翻页地址 `/blog/page2/`、`/blog/page3/` 等。
+- **文章翻页**：`jekyll-paginate`（GitHub Pages 白名单插件），首页侧栏展示分类与标签。分页模板是 `blog/index.html`，每页篇数由 `_config.yml` 的 `paginate` 控制（当前为 5），翻页地址 `/blog/page2/`、`/blog/page3/` 等。文章数未超过每页篇数时不显示翻页控件。
 
 ## 项目页隐藏说明
 
