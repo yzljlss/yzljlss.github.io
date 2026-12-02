@@ -11,8 +11,7 @@ description: 按标签浏览文章。
 </header>
 
 <div class="taxonomy-cloud">
-  {% assign sorted_tags = site.tags | sort: 0 %}
-  {% for entry in sorted_tags %}
+  {% for entry in site.tags %}
     {% assign tag_name = entry[0] %}
     {% assign tag_slug = site.data.taxonomy.tags[tag_name] | default: tag_name %}
     <a class="taxonomy-chip" href="{{ '/tags/' | append: tag_slug | append: '/' | relative_url }}">

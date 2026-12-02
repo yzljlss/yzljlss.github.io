@@ -11,8 +11,7 @@ description: 按分类浏览文章。
 </header>
 
 <div class="taxonomy-cloud">
-  {% assign sorted_categories = site.categories | sort: 0 %}
-  {% for entry in sorted_categories %}
+  {% for entry in site.categories %}
     {% assign category_name = entry[0] %}
     {% assign category_slug = site.data.taxonomy.categories[category_name] | default: category_name %}
     <a class="taxonomy-chip" href="{{ '/categories/' | append: category_slug | append: '/' | relative_url }}">
