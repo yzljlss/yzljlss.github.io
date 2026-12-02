@@ -1,0 +1,35 @@
+title: yzljlss 的个人站点
+description: 技术笔记、项目记录与一些思考。
+lang: zh-CN
+timezone: Asia/Shanghai
+
+author:
+  name: yzljlss
+  bio: 记录技术探索、工程实践与日常思考。
+  email: ""
+  github: yzljlss
+  links:
+    - title: GitHub
+      url: https://github.com/yzljlss
+    - title: RSS
+      url: /feed.xml
+
+url: https://yzljlss.github.io
+baseurl: ""
+
+permalink: /:year/:month/:day/:title/
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+highlighter: rouge
+
+plugins:
+  - jekyll-feed
+
+exclude:
+  - Gemfile
+  - README.md
+  - vendor
+  - .gitignore

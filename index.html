@@ -1,11 +1,50 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="UTF-8" />
-  <title>myblog yzljlss</title>
-</head>
-<body>
-  <h1>my blog</h1>
-  <p>托管于 GitHub Pages。</p>
-</body>
-</html>
+---
+layout: default
+title: 首页
+---
+
+<section class="hero">
+  <p class="eyebrow">你好，我是</p>
+  <h1>{{ site.author.name }}</h1>
+  <p class="hero-lead">{{ site.author.bio }}</p>
+  <div class="hero-actions">
+    <a class="btn primary" href="{{ '/blog/' | relative_url }}">阅读博客</a>
+    <a class="btn" href="{{ '/about/' | relative_url }}">了解更多</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>最近文章</h2>
+    <a href="{{ '/blog/' | relative_url }}">查看全部 →</a>
+  </div>
+  <ul class="post-list">
+    {% for post in site.posts limit: 4 %}
+      <li>
+        <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y-%m-%d' }}</time>
+        <div>
+          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          {% if post.description %}<span class="post-list-desc">{{ post.description }}</span>{% endif %}
+        </div>
+      </li>
+    {% else %}
+      <li class="empty">还没有文章，第一篇正在路上。</li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>精选项目</h2>
+    <a href="{{ '/projects/' | relative_url }}">全部项目 →</a>
+  </div>
+  <div class="card-grid">
+    {% for project in site.data.projects limit: 3 %}
+      <article class="card">
+        <h3>{% if project.url %}<a href="{{ project.url }}">{{ project.name }}</a>{% else %}{{ project.name }}{% endif %}</h3>
+        <p>{{ project.description }}</p>
+        {% if project.tags %}<p class="tags">{% for tag in project.tags %}<span>{{ tag }}</span>{% endfor %}</p>{% endif %}
+      </article>
+    {% endfor %}
+  </div>
+</section>

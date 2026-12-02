@@ -1,0 +1,25 @@
+---
+layout: default
+title: 博客
+permalink: /blog/
+description: 文章、笔记与随想。
+---
+
+<header class="page-head">
+  <h1>博客</h1>
+  <p>技术笔记、踩坑记录和一些随想。</p>
+</header>
+
+<ul class="post-list post-list-full">
+  {% for post in site.posts %}
+    <li>
+      <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y-%m-%d' }}</time>
+      <div>
+        <a class="post-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        {% if post.description %}<span class="post-list-desc">{{ post.description }}</span>{% endif %}
+      </div>
+    </li>
+  {% else %}
+    <li class="empty">暂无文章，第一篇正在路上。</li>
+  {% endfor %}
+</ul>

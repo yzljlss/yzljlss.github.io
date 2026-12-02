@@ -1,0 +1,9 @@
+- name: 个人站点
+  description: 使用 Jekyll 搭建、部署在 GitHub Pages 上的个人主页与博客。
+  url: https://github.com/yzljlss/yzljlss.github.io
+  tags: [Jekyll, GitHub Pages]
+
+- name: 示例项目
+  description: 把这里替换成你的真实项目：一句话说明解决了什么问题、用了什么技术。
+  url: https://github.com/yzljlss
+  tags: [示例, 待替换]

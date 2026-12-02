@@ -1,0 +1,12 @@
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>© {{ site.time | date: '%Y' }} {{ site.author.name }} · 由 <a href="https://jekyllrb.com/">Jekyll</a> 驱动</p>
+    <p class="footer-links">
+      {% for link in site.author.links %}
+        {% assign href = link.url %}
+        <a href="{% if href contains '://' %}{{ href }}{% else %}{{ href | relative_url }}{% endif %}">{{ link.title }}</a>
+        {% unless forloop.last %}<span aria-hidden="true">·</span>{% endunless %}
+      {% endfor %}
+    </p>
+  </div>
+</footer>
