@@ -1,0 +1,24 @@
+---
+layout: default
+title: 标签
+permalink: /tags/
+description: 按标签浏览文章。
+---
+
+<header class="page-head">
+  <h1>标签</h1>
+  <p>共 {{ site.tags.size }} 个标签，点击可查看对应文章。</p>
+</header>
+
+<div class="taxonomy-cloud">
+  {% assign sorted_tags = site.tags | sort: 0 %}
+  {% for entry in sorted_tags %}
+    {% assign tag_name = entry[0] %}
+    {% assign tag_slug = site.data.taxonomy.tags[tag_name] | default: tag_name %}
+    <a class="taxonomy-chip" href="{{ '/tags/' | append: tag_slug | append: '/' | relative_url }}">
+      {{ tag_name }} <span class="taxonomy-count">{{ entry[1].size }}</span>
+    </a>
+  {% else %}
+    <p class="empty">还没有文章添加标签。</p>
+  {% endfor %}
+</div>

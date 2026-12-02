@@ -19,6 +19,14 @@ baseurl: ""
 
 permalink: /:year/:month/:day/:title/
 
+collections:
+  tag_pages:
+    output: true
+    permalink: /tags/:name/
+  category_pages:
+    output: true
+    permalink: /categories/:name/
+
 markdown: kramdown
 kramdown:
   input: GFM
@@ -33,3 +41,4 @@ exclude:
   - README.md
   - vendor
   - .gitignore
+  - scripts

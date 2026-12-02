@@ -1,0 +1,33 @@
+---
+layout: default
+---
+{% assign taxonomy_key = page.taxonomy_key %}
+{% if page.taxonomy_type == 'tag' %}
+  {% assign posts = site.tags[taxonomy_key] %}
+  {% assign label = '标签' %}
+  {% assign index_url = '/tags/' %}
+{% else %}
+  {% assign posts = site.categories[taxonomy_key] %}
+  {% assign label = '分类' %}
+  {% assign index_url = '/categories/' %}
+{% endif %}
+
+<header class="page-head">
+  <p class="eyebrow">{{ label }}</p>
+  <h1>{{ page.title }}</h1>
+  <p>{{ posts.size }} 篇文章 · <a href="{{ index_url | relative_url }}">查看全部{{ label }}</a></p>
+</header>
+
+<ul class="post-list post-list-full">
+  {% for post in posts %}
+    <li>
+      <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y-%m-%d' }}</time>
+      <div>
+        <a class="post-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        {% if post.description %}<span class="post-list-desc">{{ post.description }}</span>{% endif %}
+      </div>
+    </li>
+  {% else %}
+    <li class="empty">这个{{ label }}下还没有文章。</li>
+  {% endfor %}
+</ul>

@@ -1,0 +1,24 @@
+---
+layout: default
+title: 分类
+permalink: /categories/
+description: 按分类浏览文章。
+---
+
+<header class="page-head">
+  <h1>分类</h1>
+  <p>共 {{ site.categories.size }} 个分类，点击可查看对应文章。</p>
+</header>
+
+<div class="taxonomy-cloud">
+  {% assign sorted_categories = site.categories | sort: 0 %}
+  {% for entry in sorted_categories %}
+    {% assign category_name = entry[0] %}
+    {% assign category_slug = site.data.taxonomy.categories[category_name] | default: category_name %}
+    <a class="taxonomy-chip" href="{{ '/categories/' | append: category_slug | append: '/' | relative_url }}">
+      {{ category_name }} <span class="taxonomy-count">{{ entry[1].size }}</span>
+    </a>
+  {% else %}
+    <p class="empty">还没有文章添加分类。</p>
+  {% endfor %}
+</div>

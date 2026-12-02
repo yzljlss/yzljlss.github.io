@@ -11,8 +11,14 @@
 | `_includes/` | 页头、页脚、HTML head 等公共片段 |
 | `_layouts/` | 默认布局与文章布局 |
 | `_posts/` | 博客文章，文件名格式 `YYYY-MM-DD-标题.md` |
+| `_tag_pages/` | 标签归档页（由同步脚本生成，输出至 `/tags/<slug>/`） |
+| `_category_pages/` | 分类归档页（由同步脚本生成，输出至 `/categories/<slug>/`） |
+| `_data/taxonomy.yml` | 标签/分类显示名 → URL slug 的映射 |
+| `scripts/sync_taxonomy.py` | 从文章 Front Matter 同步标签/分类页面与映射 |
 | `index.html` | 首页 |
 | `blog.html` | 博客列表页（`/blog/`） |
+| `tags.html` | 标签云（`/tags/`） |
+| `categories.html` | 分类列表（`/categories/`） |
 | `about.md` | 关于页（`/about/`） |
 | `projects.md` | 项目页（`/projects/`） |
 | `assets/css/style.css` | 样式，支持浅色 / 深色模式 |
@@ -44,5 +50,21 @@ bundle exec jekyll serve
 
 - 修改 `_config.yml` 中的 `title`、`description`、`author`，以及 `author.links` 里的社交 / 联系链接。
 - 修改 `_data/projects.yml` 中的项目条目。
-- 新建文章：在 `_posts/` 下创建 `YYYY-MM-DD-标题.md`，参考已有示例填写 Front Matter。
+- 新建文章：在 `_posts/` 下创建 `YYYY-MM-DD-标题.md`，参考已有示例填写 Front Matter。可加 `category: 分类名` 和 `tags: [标签1, 标签2]`。
+- 写完文章后运行 `python scripts/sync_taxonomy.py`，自动为新增标签/分类建立归档页并更新映射；脚本不会覆盖已有页面的手工修改。
 - 若邮箱可用，把 `_config.yml` 中的 `author.email` 填成真实地址，并在 `about.md` 中追加一个链接项。
+
+## 内容能力
+
+- **Mermaid**：用 `mermaid` 围栏代码块，脚本按需加载，主题随系统明暗切换。
+- **数学公式**：行内 `$...$`、块级 `$$...$$`，KaTeX 按需加载。
+- **代码块**：带语言标识的围栏代码块自动语法高亮，右上角有复制按钮。
+- **图片**：放 `assets/images/`，用 `![alt](/assets/images/x.svg)` 引用；`figure` + `figcaption` 可加图注。
+- **标签/分类**：纯 Liquid 实现，不依赖 GitHub Pages 白名单之外的插件。新增标签后必须跑同步脚本，否则归档页 404。
+
+## 设计红线
+
+- `date` 必须早于当前 UTC，否则 Jekyll 会丢弃该文章（发布后 404）。
+- 不要往 `_config.yml` 的 `plugins` 里加非白名单插件（如 `jekyll-archives`、`jekyll-paginate-v2`），branch 部署模式不支持。
+- 标签/分类的中文显示名与 URL slug 的对应关系只维护在 `_data/taxonomy.yml`，不要直接改归档页文件名。
+- 统计脚本（若日后引入）必须异步加载，不能阻塞首屏。

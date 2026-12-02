@@ -202,6 +202,27 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2.5rem 0; }
 .page-head h1 { margin: 0 0 .5rem; font-size: 2rem; }
 .page-head p { margin: 0; color: var(--muted); }
 
+/* Taxonomy (tags / categories) */
+.taxonomy-cloud { display: flex; flex-wrap: wrap; gap: .6rem; }
+.post-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .85rem; }
+.taxonomy-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .25rem .7rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-soft);
+  color: var(--text);
+  font-size: .85rem;
+  line-height: 1.4;
+  transition: border-color .15s ease, color .15s ease;
+}
+.taxonomy-chip:hover { text-decoration: none; border-color: var(--accent); color: var(--accent); }
+.taxonomy-count { color: var(--muted); font-size: .75rem; }
+.post-meta a { color: var(--muted); }
+.post-meta a:hover { color: var(--accent); }
+
 /* Post */
 .post-header { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
 .post-header h1 { margin: .35rem 0 .75rem; font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1.25; }
