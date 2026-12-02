@@ -15,12 +15,12 @@
 | `_category_pages/` | 分类归档页（由同步脚本生成，输出至 `/categories/<slug>/`） |
 | `_data/taxonomy.yml` | 标签/分类显示名 → URL slug 的映射 |
 | `scripts/sync_taxonomy.py` | 从文章 Front Matter 同步标签/分类页面与映射 |
-| `index.html` | 首页 |
-| `blog.html` | 博客列表页（`/blog/`） |
+| `index.html` | 首页（两栏：文章列表 + 分类/标签侧栏） |
+| `blog/index.html` | 博客列表页（`/blog/`），分页模板，不能设 `permalink` |
 | `tags.html` | 标签云（`/tags/`） |
 | `categories.html` | 分类列表（`/categories/`） |
 | `about.md` | 关于页（`/about/`） |
-| `projects.md` | 项目页（`/projects/`） |
+| `projects.md` | 项目页源码，已设 `published: false` 且被 `_config.yml` 的 `exclude` 排除，当前不生成页面；恢复时移除这两处设置即可 |
 | `assets/css/style.css` | 样式，支持浅色 / 深色模式 |
 | `assets/favicon.svg` | 站点图标 |
 
@@ -61,10 +61,22 @@ bundle exec jekyll serve
 - **代码块**：带语言标识的围栏代码块自动语法高亮，右上角有复制按钮。
 - **图片**：放 `assets/images/`，用 `![alt](/assets/images/x.svg)` 引用；`figure` + `figcaption` 可加图注。
 - **标签/分类**：纯 Liquid 实现，不依赖 GitHub Pages 白名单之外的插件。新增标签后必须跑同步脚本，否则归档页 404。
+- **文章翻页**：`jekyll-paginate`（GitHub Pages 白名单插件），首页侧栏展示分类与标签。分页模板是 `blog/index.html`，每页篇数由 `_config.yml` 的 `paginate` 控制（当前为 1，便于演示翻页），翻页地址 `/blog/page2/`、`/blog/page3/` 等。
+
+## 项目页隐藏说明
+
+项目相关文件（`projects.md`、`_data/projects.yml`）均保留，只是临时隐藏：
+
+- `_config.yml` 的 `exclude` 中含 `projects.md` → 不生成 `/projects/`（返回 404）
+- `projects.md` Front Matter 含 `published: false` → 即使从 `exclude` 移除也不会输出
+- 顶部导航与首页均已移除项目入口
+
+恢复时删除 `exclude` 中的 `projects.md` 和 Front Matter 中的 `published: false`，再在 `_includes/header.html` 加回导航链接即可。
 
 ## 设计红线
 
 - `date` 必须早于当前 UTC，否则 Jekyll 会丢弃该文章（发布后 404）。
-- 不要往 `_config.yml` 的 `plugins` 里加非白名单插件（如 `jekyll-archives`、`jekyll-paginate-v2`），branch 部署模式不支持。
+- 不要往 `_config.yml` 的 `plugins` 里加非白名单插件（如 `jekyll-archives`、`jekyll-paginate-v2`），branch 部署模式不支持；`jekyll-paginate` 是白名单内的，可用。
+- `blog/index.html` 不能加 `permalink`，否则 `jekyll-paginate` 会失效（Jekyll 官方文档明确要求）。
 - 标签/分类的中文显示名与 URL slug 的对应关系只维护在 `_data/taxonomy.yml`，不要直接改归档页文件名。
 - 统计脚本（若日后引入）必须异步加载，不能阻塞首屏。

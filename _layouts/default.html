@@ -3,7 +3,7 @@
 {% include head.html %}
 <body>
   {% include header.html %}
-  <main class="wrap site-main">
+  <main class="wrap site-main{% if page.wide %} site-main-wide{% endif %}">
     {{ content }}
   </main>
   {% include footer.html %}

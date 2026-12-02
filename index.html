@@ -1,50 +1,79 @@
 ---
 layout: default
 title: 首页
+wide: true
 ---
 
-<section class="hero">
-  <p class="eyebrow">你好，我是</p>
-  <h1>{{ site.author.name }}</h1>
-  <p class="hero-lead">{{ site.author.bio }}</p>
-  <div class="hero-actions">
-    <a class="btn primary" href="{{ '/blog/' | relative_url }}">阅读博客</a>
-    <a class="btn" href="{{ '/about/' | relative_url }}">了解更多</a>
-  </div>
-</section>
+<div class="home-layout">
+  <div class="home-primary">
+    <section class="hero">
+      <p class="eyebrow">你好，我是</p>
+      <h1>{{ site.author.name }}</h1>
+      <p class="hero-lead">{{ site.author.bio }}</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="{{ '/blog/' | relative_url }}">阅读博客</a>
+        <a class="btn" href="{{ '/about/' | relative_url }}">了解更多</a>
+      </div>
+    </section>
 
-<section class="section">
-  <div class="section-head">
-    <h2>最近文章</h2>
-    <a href="{{ '/blog/' | relative_url }}">查看全部 →</a>
+    <section class="section">
+      <div class="section-head">
+        <h2>最近文章</h2>
+        <a href="{{ '/blog/' | relative_url }}">查看全部 →</a>
+      </div>
+      <ul class="post-list">
+        {% for post in site.posts limit: 6 %}
+          <li>
+            <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y-%m-%d' }}</time>
+            <div>
+              <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+              {% if post.description %}<span class="post-list-desc">{{ post.description }}</span>{% endif %}
+            </div>
+          </li>
+        {% else %}
+          <li class="empty">还没有文章，第一篇正在路上。</li>
+        {% endfor %}
+      </ul>
+    </section>
   </div>
-  <ul class="post-list">
-    {% for post in site.posts limit: 4 %}
-      <li>
-        <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y-%m-%d' }}</time>
-        <div>
-          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-          {% if post.description %}<span class="post-list-desc">{{ post.description }}</span>{% endif %}
-        </div>
-      </li>
-    {% else %}
-      <li class="empty">还没有文章，第一篇正在路上。</li>
-    {% endfor %}
-  </ul>
-</section>
 
-<section class="section">
-  <div class="section-head">
-    <h2>精选项目</h2>
-    <a href="{{ '/projects/' | relative_url }}">全部项目 →</a>
-  </div>
-  <div class="card-grid">
-    {% for project in site.data.projects limit: 3 %}
-      <article class="card">
-        <h3>{% if project.url %}<a href="{{ project.url }}">{{ project.name }}</a>{% else %}{{ project.name }}{% endif %}</h3>
-        <p>{{ project.description }}</p>
-        {% if project.tags %}<p class="tags">{% for tag in project.tags %}<span>{{ tag }}</span>{% endfor %}</p>{% endif %}
-      </article>
-    {% endfor %}
-  </div>
-</section>
+  <aside class="home-sidebar" aria-label="分类导航">
+    <section class="sidebar-card">
+      <h2>文章分类</h2>
+      <ul class="sidebar-list">
+        {% for entry in site.categories %}
+          {% assign category_name = entry[0] %}
+          {% assign category_slug = site.data.taxonomy.categories[category_name] | default: category_name %}
+          <li>
+            <a href="{{ '/categories/' | append: category_slug | append: '/' | relative_url }}">{{ category_name }}</a>
+            <span>{{ entry[1].size }}</span>
+          </li>
+        {% else %}
+          <li class="empty">暂无分类</li>
+        {% endfor %}
+      </ul>
+      <a class="sidebar-more" href="{{ '/categories/' | relative_url }}">全部分类 →</a>
+    </section>
+
+    <section class="sidebar-card">
+      <h2>热门标签</h2>
+      <div class="taxonomy-cloud">
+        {% for entry in site.tags %}
+          {% assign tag_name = entry[0] %}
+          {% assign tag_slug = site.data.taxonomy.tags[tag_name] | default: tag_name %}
+          <a class="taxonomy-chip" href="{{ '/tags/' | append: tag_slug | append: '/' | relative_url }}">
+            {{ tag_name }} <span class="taxonomy-count">{{ entry[1].size }}</span>
+          </a>
+        {% else %}
+          <span class="empty">暂无标签</span>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="sidebar-card sidebar-about">
+      <h2>关于本站</h2>
+      <p>{{ site.description }}</p>
+      <a class="sidebar-more" href="{{ '/feed.xml' | relative_url }}">RSS 订阅 →</a>
+    </section>
+  </aside>
+</div>

@@ -3,6 +3,7 @@ layout: default
 title: 项目
 permalink: /projects/
 description: 做过的一些东西。
+published: false
 ---
 
 <header class="page-head">
