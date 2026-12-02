@@ -1,0 +1,57 @@
+{% if page.content contains 'mermaid' %}
+<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+{% endif %}
+{% if page.content contains '$' %}
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+{% endif %}
+<script defer>
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('pre code.language-mermaid, pre code.mermaid').forEach(function (code) {
+    var pre = code.closest('pre');
+    if (!pre) return;
+    var box = document.createElement('div');
+    box.className = 'mermaid';
+    box.textContent = code.textContent;
+    pre.parentNode.replaceChild(box, pre);
+  });
+
+  if (window.mermaid) {
+    var theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+    mermaid.initialize({ startOnLoad: false, theme: theme, securityLevel: 'loose' });
+    mermaid.run({ querySelector: '.mermaid' });
+  }
+
+  document.querySelectorAll('pre').forEach(function (pre) {
+    var code = pre.querySelector('code');
+    if (!code || pre.querySelector('.copy-btn')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'copy-btn';
+    btn.textContent = '复制';
+    btn.addEventListener('click', function () {
+      navigator.clipboard.writeText(code.innerText).then(function () {
+        btn.textContent = '已复制';
+        setTimeout(function () { btn.textContent = '复制'; }, 1500);
+      }).catch(function () {
+        btn.textContent = '复制失败';
+        setTimeout(function () { btn.textContent = '复制'; }, 1500);
+      });
+    });
+    pre.appendChild(btn);
+  });
+
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false },
+        { left: '\\[', right: '\\]', display: true },
+        { left: '\\(', right: '\\)', display: false }
+      ],
+      ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'option'],
+      throwOnError: false
+    });
+  }
+});
+</script>

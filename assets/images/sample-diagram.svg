@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" role="img" aria-label="示例架构图">
+  <rect width="720" height="220" rx="12" fill="#f6f8fa"/>
+  <text x="24" y="36" font-family="sans-serif" font-size="16" font-weight="600" fill="#1f2328">示例架构图</text>
+  <g font-family="sans-serif" font-size="13" text-anchor="middle">
+    <rect x="36" y="80" width="150" height="60" rx="10" fill="#ffffff" stroke="#d8dee4"/>
+    <text x="111" y="104" fill="#1f2328" font-weight="600">Markdown 源文件</text>
+    <text x="111" y="124" fill="#656d76">WorkBuddy 生成</text>
+
+    <rect x="285" y="80" width="150" height="60" rx="10" fill="#ffffff" stroke="#d8dee4"/>
+    <text x="360" y="104" fill="#1f2328" font-weight="600">Jekyll 构建</text>
+    <text x="360" y="124" fill="#656d76">Front Matter + Liquid</text>
+
+    <rect x="534" y="80" width="150" height="60" rx="10" fill="#ffffff" stroke="#d8dee4"/>
+    <text x="609" y="104" fill="#1f2328" font-weight="600">GitHub Pages</text>
+    <text x="609" y="124" fill="#656d76">公开站点</text>
+
+    <path d="M190 110 L280 110" fill="none" stroke="#2f6feb" stroke-width="2" marker-end="url(#a)"/>
+    <path d="M439 110 L528 110" fill="none" stroke="#2f6feb" stroke-width="2" marker-end="url(#a)"/>
+  </g>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#2f6feb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+</svg>
